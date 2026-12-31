@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F3F0E7">
+<title>KIPÜ — Official Links</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* ── Font ─────────────────────────────────────────────────────────
+     Pretendard는 미니앱 내장 폰트명을 그대로 사용합니다.
+     (.otf 로컬 번들은 미니앱 업로드에서 무시되므로 @font-face 제거) */
+
+  :root {
+    --cream: #F3F0E7;
+    --cream-soft: #FAF8F2;
+    --blue: #C6D5E8;
+    --blue-soft: #DCE6F3;
+    --blue-deep: #A9BDD6;
+    --lime: #D8E39A;
+    --lime-soft: #E9EFC6;
+    --lime-deep: #C3D27E;
+    --navy: #1C2A44;
+    --navy-soft: #34425C;
+    --muted: #556173;
+    --line: #D6D1C4;
+    --line-blue: #A9B9D0;
+    --font: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans CJK KR", "Noto Sans KR", sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background-color: var(--cream);
+    /* 종이 그레인 질감 (로컬 이미지 · 배경에만 은은하게) */
+    background-image: linear-gradient(rgba(243, 240, 231, .8), rgba(243, 240, 231, .8)), url("grain.png");
+    background-size: auto, 256px 256px;
+    background-repeat: repeat;
+    color: var(--navy);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+  }
+
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+
+  /* 상단 파우더 블루 밴드 — KIPÜ 시그니처 */
+  .topband {
+    position: relative;
+    z-index: 1;
+    height: 10px;
+    background: var(--blue);
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 22px;
+  }
+
+  /* ── HERO ─────────────────────────────────────────────────────── */
+  .hero {
+    position: relative;
+    padding: 30px 0 26px;
+    text-align: center;
+  }
+  .hero__emblem {
+    position: absolute;
+    top: 22px;
+    right: 0;
+    width: 64px;
+    height: auto;
+  }
+  .hero__wordmark {
+    width: 150px;
+    height: auto;
+    margin: 14px auto 0;
+  }
+  .hero__bar {
+    width: 52px;
+    height: 6px;
+    border-radius: 99px;
+    background: var(--lime);
+    margin: 20px auto 0;
+  }
+  .hero__kicker {
+    margin: 18px 0 0;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .2em;
+    color: var(--navy-soft);
+  }
+  .hero__tagline {
+    margin: 12px 0 0;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    color: var(--muted);
+  }
+  .hero__ko {
+    margin: 5px 0 0;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  /* ── LINKS ────────────────────────────────────────────────────── */
+  .links { padding: 6px 0 44px; }
+
+  .group { margin-top: 30px; }
+  .group:first-child { margin-top: 0; }
+
+  .ghead {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 2px 12px;
+  }
+  .ghead__star { flex: 0 0 auto; width: 12px; height: 12px; color: var(--blue-deep); }
+  .group--newyear .ghead__star { color: #9FAF4E; }
+  .ghead__t {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    color: var(--navy-soft);
+    white-space: nowrap;
+  }
+  .ghead__line {
+    flex: 1 1 auto;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .stack { display: grid; gap: 10px; }
+
+  /* 카드 공통 */
+  .card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 68px;
+    padding: 14px 14px 14px 18px;
+    background: var(--cream-soft);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: 0 1px 0 rgba(84, 111, 136, .05);
+    transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease, background-color .16s ease;
+    touch-action: manipulation;
+  }
+  .card__text {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .card__title {
+    font-size: 16.5px;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+    color: var(--navy);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .card__sub {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--muted);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .card__go {
+    flex: 0 0 auto;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--blue-soft);
+    color: var(--navy);
+    transition: transform .16s ease, background-color .16s ease, color .16s ease;
+  }
+  .card__go svg { width: 15px; height: 15px; display: block; }
+
+  @media (hover: hover) {
+    .card:hover { border-color: var(--line-blue); box-shadow: 0 6px 18px rgba(84, 111, 136, .12); transform: translateY(-1px); }
+    .card:hover .card__go { background: var(--navy); color: var(--lime); transform: translateX(2px); }
+  }
+  .card:active { transform: scale(.985); box-shadow: none; }
+  .card:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+
+  /* ── ① TOP HIGHLIGHT — 연한 미스트블루 패널 (#C6D5E8) ── */
+  .top {
+    position: relative;
+    padding: 16px 14px 14px;
+    background: var(--blue);
+    border-radius: 22px;
+    box-shadow: 0 8px 24px rgba(28, 42, 68, .08);
+  }
+  .top .ghead { margin: 2px 6px 12px; }
+  .top .ghead__star { color: var(--navy); }
+  .top .ghead__t { color: var(--navy); }
+  .top .ghead__line { background: rgba(28, 42, 68, .18); }
+  .top .stack { grid-template-columns: 1fr; gap: 10px; }
+
+  /* 1순위 · 키푸 공식몰 (라임 슬림 카드 — 소나비 동일 높이) */
+  .card--shop {
+    align-items: center;
+    min-height: 76px;
+    padding: 14px 14px 14px 18px;
+    background: var(--lime);
+    border: 0;
+    border-radius: 17px;
+    gap: 12px;
+    box-shadow: 0 6px 16px rgba(28, 42, 68, .10);
+  }
+  .card--shop .badges { margin-bottom: 5px; }
+  .card--shop .badge--official {
+    height: 20px;
+    padding: 0 8px;
+    background: var(--navy);
+    color: var(--lime-soft);
+    font-size: 10px;
+    letter-spacing: .08em;
+  }
+  .card--shop .card__title {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.28;
+    letter-spacing: -0.02em;
+    color: var(--navy);
+  }
+  .card--shop .card__sub { margin-top: 2px; font-size: 13px; font-weight: 600; color: var(--navy-soft); }
+  .card--shop .card__go { width: 34px; height: 34px; background: var(--navy); color: var(--lime-soft); }
+  .card--shop .card__go svg { width: 14px; height: 14px; }
+  @media (hover: hover) {
+    .card--shop:hover { background: #DCE7A4; border-color: transparent; box-shadow: 0 8px 18px rgba(28, 42, 68, .14); }
+    .card--shop:hover .card__go { background: var(--navy-soft); color: var(--lime-soft); }
+  }
+
+  /* KIPÜ 앱 출시 알림 (크림 화이트 슬림 카드 — 소나비 동일 높이) */
+  .card--app {
+    align-items: center;
+    min-height: 74px;
+    padding: 14px 14px 14px 18px;
+    background: var(--cream-soft);
+    border: 1.5px solid rgba(28, 42, 68, .18);
+    border-radius: 17px;
+    gap: 12px;
+    box-shadow: 0 2px 10px rgba(28, 42, 68, .05);
+  }
+  .card--app .badges { margin-bottom: 5px; }
+  .card--app .badge--soon { background: var(--lime); color: var(--navy); height: 20px; padding: 0 8px; font-size: 10px; letter-spacing: .07em; }
+  .card--app .badge--date { background: var(--blue-soft); color: var(--navy); border: 1px solid rgba(28, 42, 68, .15); height: 20px; padding: 0 8px; font-size: 10px; }
+  .card--app .card__title { color: var(--navy); font-size: 16.5px; font-weight: 700; letter-spacing: -0.015em; }
+  .card--app .card__sub { color: var(--muted); font-size: 13px; font-weight: 500; }
+  .card--app .card__go { width: 34px; height: 34px; background: var(--navy); color: var(--lime-soft); }
+  .card--app .card__go svg { width: 14px; height: 14px; }
+  @media (hover: hover) {
+    .card--app:hover { border-color: var(--navy); background: #FFFFFF; box-shadow: 0 6px 14px rgba(28, 42, 68, .08); }
+    .card--app:hover .card__go { background: var(--navy-soft); color: var(--lime-soft); }
+  }
+
+  /* NEW YEAR 카드 (라임 소프트) */
+  .card--lime-soft {
+    align-items: flex-start;
+    min-height: 88px;
+    padding: 16px 16px 16px 20px;
+    background: var(--lime-soft);
+    border-color: var(--lime-deep);
+    gap: 12px;
+  }
+  .card--lime-soft .card__title { font-size: 18.5px; font-weight: 700; }
+  .card--lime-soft .card__sub { font-weight: 600; color: var(--navy-soft); }
+  .card--lime-soft .card__go { width: 38px; height: 38px; background: var(--navy); color: var(--lime-soft); margin-top: 2px; }
+  @media (hover: hover) {
+    .card--lime-soft:hover { border-color: #ADBE5E; background: #E4EBBC; }
+  }
+
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 7px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    height: 22px;
+    padding: 0 9px;
+    border-radius: 99px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    white-space: nowrap;
+  }
+  .badge--solid { background: var(--navy); color: var(--lime-soft); }
+  .badge--outline { background: rgba(250, 248, 242, .65); color: var(--navy); border: 1px solid rgba(84, 111, 136, .35); }
+
+  /* ── FOOTER (연한 미스트블루) ───────────────────────────────────── */
+  .foot {
+    position: relative;
+    z-index: 1;
+    background: var(--blue);
+    color: var(--navy);
+    padding: 0 22px calc(30px + env(safe-area-inset-bottom));
+  }
+  .foot::before {
+    content: "";
+    display: block;
+    height: 6px;
+    background: var(--lime);
+    margin: 0 -22px 26px;
+  }
+  .foot__inner {
+    max-width: 996px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .foot__spark { width: 14px; height: 14px; color: var(--navy); margin: 0 auto 10px; display: block; }
+  .foot__main {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    color: var(--navy);
+  }
+  .foot__sub {
+    margin: 6px 0 0;
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: .14em;
+    color: var(--navy-soft);
+  }
+
+  /* ── DESKTOP (≥ 920px) ────────────────────────────────────────── */
+  @media (min-width: 920px) {
+    .topband { height: 12px; }
+    .page {
+      display: grid;
+      grid-template-columns: 340px minmax(0, 1fr);
+      column-gap: 64px;
+      align-items: start;
+      padding: 0 32px;
+    }
+    .hero {
+      position: sticky;
+      top: 0;
+      padding: 76px 0 40px;
+    }
+    .hero__emblem { width: 76px; top: 62px; right: 6px; }
+    .hero__wordmark { width: 186px; margin-top: 22px; }
+    .hero__bar { width: 60px; margin-top: 24px; }
+    .hero__kicker { margin-top: 22px; font-size: 11.5px; }
+    .hero__tagline { font-size: 12px; }
+    .hero__ko { font-size: 13.5px; }
+    .links { padding: 64px 0 64px; max-width: 580px; width: 100%; justify-self: end; }
+    .group { margin-top: 34px; }
+    .top { padding: 22px 18px 18px; border-radius: 30px; }
+    .top .ghead { margin: 2px 8px 16px; }
+    .card--shop { padding: 26px 22px 26px 28px; min-height: 122px; gap: 16px; }
+    .card--shop .card__title { font-size: 26px; }
+    .card--shop .card__sub { font-size: 14px; }
+    .card--app { padding: 20px 18px 20px 28px; min-height: 94px; gap: 16px; }
+    .card--app .card__title { font-size: 20px; }
+    .stack { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .group--newyear .stack { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .card--lime-soft { flex-direction: column; align-items: stretch; justify-content: space-between; min-height: 164px; }
+    .card--lime-soft .card__go { align-self: flex-end; margin-top: 10px; }
+    .card--lime-soft .card__title { font-size: 20px; }
+    .foot { padding-left: 32px; padding-right: 32px; }
+    .foot::before { margin-left: -32px; margin-right: -32px; }
+    .foot__inner { text-align: left; display: flex; align-items: baseline; gap: 18px; }
+    .foot__spark { margin: 0; }
+    .foot__sub { margin-left: auto; }
+  }
+</style>
+</head>
+<body>
+  <div class="topband" aria-hidden="true"></div>
+
+  <div class="page">
+    <header class="hero">
+      <img class="hero__emblem" src="emblem.png" alt="" aria-hidden="true">
+      <img class="hero__wordmark" src="wordmark.png" alt="KIPÜ">
+      <div class="hero__bar" aria-hidden="true"></div>
+      <p class="hero__kicker">OFFICIAL LINKS</p>
+      <p class="hero__tagline">CARE FOR YOURSELF, GROW YOUR WAY.</p>
+      <p class="hero__ko">2027, 나다운 기록을 키푸와 함께.</p>
+    </header>
+
+    <main class="links">
+
+      <!-- ⓪ TOP HIGHLIGHT · 키푸 공식몰 1순위 + KIPÜ 앱 출시 알림 -->
+      <section class="top" aria-labelledby="g-top">
+        <div class="ghead">
+          <svg class="ghead__star" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 0c.35 3.2 2.8 5.65 6 6-3.2.35-5.65 2.8-6 6-.35-3.2-2.8-5.65-6-6 3.2-.35 5.65-2.8 6-6z"/></svg>
+          <h2 class="ghead__t" id="g-top">OFFICIAL STORE · KIPÜ APP</h2>
+          <span class="ghead__line" aria-hidden="true"></span>
+        </div>
+        <div class="stack">
+
+          <!-- ★ 1순위 · 키푸 공식몰 -->
+          <a class="card card--shop" href="https://kipu.co.kr" target="_blank" rel="noopener noreferrer">
+            <span class="card__text">
+              <span class="badges"><span class="badge badge--official">OFFICIAL</span></span>
+              <span class="card__title">키푸 공식몰 (kipu.co.kr)</span>
+              <span class="card__sub">kipu.co.kr · 키푸 공식 스토어</span>
+            </span>
+            <span class="card__go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2.5 8h10.5M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+
+          <!-- KIPÜ 앱 출시 알림 · 사전 알림 폼 링크가 생기면 아래 href만 교체 (현재는 공식 인스타그램 연결) -->
+          <a class="card card--app" href="https://www.instagram.com/kipu.official/" target="_blank" rel="noopener noreferrer">
+            <span class="card__text">
+              <span class="badges"><span class="badge badge--soon">COMING SOON</span><span class="badge badge--date">1/7</span></span>
+              <span class="card__title">KIPÜ 앱 출시 알림 받기</span>
+              <span class="card__sub">2027.01.07 출시 예정 · 오픈 소식 바로 받기</span>
+            </span>
+            <span class="card__go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2.5 8h10.5M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+
+        </div>
+      </section>
+
+      <!-- ① NEW YEAR 2027 · 라임 소프트 하이라이트 -->
+      <section class="group group--newyear" aria-labelledby="g-newyear">
+        <div class="ghead">
+          <svg class="ghead__star" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 0c.35 3.2 2.8 5.65 6 6-3.2.35-5.65 2.8-6 6-.35-3.2-2.8-5.65-6-6 3.2-.35 5.65-2.8 6-6z"/></svg>
+          <h2 class="ghead__t" id="g-newyear">NEW YEAR 2027</h2>
+          <span class="ghead__line" aria-hidden="true"></span>
+        </div>
+        <div class="stack">
+          <a class="card card--lime-soft" href="https://kipu.co.kr/shop_view/?idx=34" target="_blank" rel="noopener noreferrer">
+            <span class="card__text">
+              <span class="badges"><span class="badge badge--solid">10% OFF</span><span class="badge badge--outline">무료배송</span></span>
+              <span class="card__title">새해 키푸세트</span>
+              <span class="card__sub">26,900원 · 키푸북+인덱스+랜덤참</span>
+            </span>
+            <span class="card__go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2.5 8h10.5M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+          <a class="card card--lime-soft" href="https://kipu.co.kr/shop_view/?idx=30" target="_blank" rel="noopener noreferrer">
+            <span class="card__text">
+              <span class="badges"><span class="badge badge--solid">20% OFF</span><span class="badge badge--outline">선착순 30명</span></span>
+              <span class="card__title">2027 해피뉴이어 20% 할인</span>
+              <span class="card__sub">23,000원 → 18,400원 · 1/1~1/31</span>
+            </span>
+            <span class="card__go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2.5 8h10.5M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ② DIGITAL PLANNER · 무료 샘플 -->
+      <section class="group group--planner" aria-labelledby="g-planner">
+        <div class="ghead">
+          <svg class="ghead__star" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 0c.35 3.2 2.8 5.65 6 6-3.2.35-5.65 2.8-6 6-.35-3.2-2.8-5.65-6-6 3.2-.35 5.65-2.8 6-6z"/></svg>
+          <h2 class="ghead__t" id="g-planner">DIGITAL PLANNER · 무료 샘플</h2>
+          <span class="ghead__line" aria-hidden="true"></span>
+        </div>
+        <div class="stack">
+          <a class="card" href="https://kipu.co.kr/shop_view/?idx=33" target="_blank" rel="noopener noreferrer">
+            <span class="card__text">
+              <span class="card__title">키푸북 굿노트 PDF 출시</span>
+              <span class="card__sub">12,900원 · 디지털 버전 208p · 하이퍼링크 334개</span>
+            </span>
+            <span class="card__go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2.5 8h10.5M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+          <a class="card" href="https://kipustudio.gumroad.com/l/kipu-book-free-sample" target="_blank" rel="noopener noreferrer">
+            <span class="card__text">
+              <span class="card__title">11쪽 무료 맛보기 PDF 받기</span>
+              <span class="card__sub">Gumroad · $0 무료 다운로드</span>
+            </span>
+            <span class="card__go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2.5 8h10.5M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ③ GLOBAL STORE · KIPU Studio -->
+      <section class="group group--global" aria-labelledby="g-global">
+        <div class="ghead">
+          <svg class="ghead__star" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 0c.35 3.2 2.8 5.65 6 6-3.2.35-5.65 2.8-6 6-.35-3.2-2.8-5.65-6-6 3.2-.35 5.65-2.8 6-6z"/></svg>
+          <h2 class="ghead__t" id="g-global">GLOBAL STORE · KIPU STUDIO</h2>
+          <span class="ghead__line" aria-hidden="true"></span>
+        </div>
+        <div class="stack">
+          <a class="card" href="https://kipustudio.gumroad.com/l/kipu-book" target="_blank" rel="noopener noreferrer">
+            <span class="card__text">
+              <span class="card__title">Gumroad — Global Store</span>
+              <span class="card__sub">$12 USD · 31개 현지 통화 자동 변환</span>
+            </span>
+            <span class="card__go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2.5 8h10.5M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+          <a class="card" href="https://www.etsy.com/shop/KIPUStudio" target="_blank" rel="noopener noreferrer">
+            <span class="card__text">
+              <span class="card__title">Etsy — KIPUStudio</span>
+              <span class="card__sub">$12 USD · GoodNotes &amp; Notability</span>
+            </span>
+            <span class="card__go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2.5 8h10.5M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ④ STORE & SNS -->
+      <section class="group group--store" aria-labelledby="g-store">
+        <div class="ghead">
+          <svg class="ghead__star" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 0c.35 3.2 2.8 5.65 6 6-3.2.35-5.65 2.8-6 6-.35-3.2-2.8-5.65-6-6 3.2-.35 5.65-2.8 6-6z"/></svg>
+          <h2 class="ghead__t" id="g-store">STORE &amp; SNS</h2>
+          <span class="ghead__line" aria-hidden="true"></span>
+        </div>
+        <div class="stack">
+          <a class="card" href="https://smartstore.naver.com/kipushop" target="_blank" rel="noopener noreferrer">
+            <span class="card__text">
+              <span class="card__title">네이버 스마트스토어</span>
+              <span class="card__sub">smartstore.naver.com/kipushop</span>
+            </span>
+            <span class="card__go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2.5 8h10.5M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+          <a class="card" href="https://www.instagram.com/kipu.official/" target="_blank" rel="noopener noreferrer">
+            <span class="card__text">
+              <span class="card__title">Instagram @kipu.official</span>
+              <span class="card__sub">@kipu.official · 인스타그램</span>
+            </span>
+            <span class="card__go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2.5 8h10.5M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="foot">
+    <div class="foot__inner">
+      <svg class="foot__spark" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 0c.35 3.2 2.8 5.65 6 6-3.2.35-5.65 2.8-6 6-.35-3.2-2.8-5.65-6-6 3.2-.35 5.65-2.8 6-6z"/></svg>
+      <p class="foot__main">@kipu.official · kipu.co.kr</p>
+      <p class="foot__sub">CARE FOR YOURSELF, GROW YOUR WAY.</p>
+    </div>
+  </footer>
+</body>
+</html>
